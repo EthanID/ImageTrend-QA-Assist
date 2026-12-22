@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "ImageTrend-QA-Assist",
+  "description": "Lets QA team use keyboard shortcuts to fill out QA forms quicker.",
+  "version": "1.0",
+  "permissions": ["sidePanel"],
+  "icons": {
+    "16": "icon.png",
+    "32": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "action": {
+    "default_title": "Toggle ImageTrend QA Assist",
+    "default_icon": {
+      "16": "icon.png",
+      "32": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://carolinecounty.imagetrendelite.com/Elite/Organizationcarolinecounty/Agencycarolineco/CQIReview*"],
+      "js": ["content.js"]
+    }
+  ]
+}
+

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: sans-serif;
+        width: 100%;
+        margin: 0;
+        padding: 16px 12px 24px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: stretch;
+        background-color: #f9fafb;
+      }
+
+      .selector {
+        position: relative;
+        display: flex;
+        width: 100%;
+        background-color: #e5e7eb;
+        padding: 4px;
+        border-radius: 999px;
+        user-select: none;
+      }
+
+      .selector input {
+        display: none;
+      }
+
+      .selector label {
+        position: relative;
+        z-index: 2;
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 36px;
+        padding: 5px 4px;
+        text-align: center;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.15;
+        color: #4b5563;
+        cursor: pointer;
+        word-wrap: break-word;
+        transition: color 5ms ease;
+      }
+
+      .selector input:checked + label {
+        color: #111827;
+      }
+
+      .glider {
+        position: absolute;
+        top: 4px;
+        left: 4px;
+        height: calc(100% - 8px);
+        width: calc((100% - 8px) / var(--options, 2));
+        background-color: #ffffff;
+        border-radius: 999px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+        transition: transform 5ms cubic-bezier(0.25, 0.8, 0.25, 1);
+        z-index: 1;
+      }
+
+      .selector input:nth-of-type(1):checked ~ .glider { transform: translateX(0%); }
+      .selector input:nth-of-type(2):checked ~ .glider { transform: translateX(100%); }
+      .selector input:nth-of-type(3):checked ~ .glider { transform: translateX(200%); }
+      .selector input:nth-of-type(4):checked ~ .glider { transform: translateX(300%); }
+      .selector input:nth-of-type(5):checked ~ .glider { transform: translateX(400%); }
+    </style>
+  </head>
+  <body>
+    <!-- 0: Report Type -->
+    <div class="selector" style="--options: 2;">
+      <input type="radio" name="report-type" id="report-ems" value="ems" checked>
+      <label for="report-ems">EMS Report</label>
+
+      <input type="radio" name="report-type" id="report-non-ems" value="non-ems">
+      <label for="report-non-ems">Non-EMS Report</label>
+
+      <span class="glider"></span>
+    </div>
+
+    <!-- 1: SSN -->
+    <div class="selector" style="--options: 3;">
+      <input type="radio" name="ssn" id="ssn-full" value="full" checked>
+      <label for="ssn-full">Full SSN</label>
+
+      <input type="radio" name="ssn" id="ssn-last-4" value="last-4">
+      <label for="ssn-last-4">Last 4</label>
+
+      <input type="radio" name="ssn" id="ssn-none" value="none">
+      <label for="ssn-none">No SSN</label>
+
+      <span class="glider"></span>
+    </div>
+
+    <!-- 2: Vitals -->
+    <div class="selector" style="--options: 5;">
+      <input type="radio" name="vitals" id="vitals-good" value="good" checked>
+      <label for="vitals-good">Vitals Doc</label>
+
+      <input type="radio" name="vitals" id="vitals-bp" value="bp">
+      <label for="vitals-bp">No BP</label>
+
+      <input type="radio" name="vitals" id="vitals-pulse" value="pulse">
+      <label for="vitals-pulse">No Pulse</label>
+
+      <input type="radio" name="vitals" id="vitals-spo2" value="spo2">
+      <label for="vitals-spo2">No SpO2</label>
+
+      <input type="radio" name="vitals" id="vitals-rr" value="rr">
+      <label for="vitals-rr">No RR</label>
+
+      <span class="glider"></span>
+    </div>
+
+    <!-- 3: Sugar -->
+    <div class="selector" style="--options: 3;">
+      <input type="radio" name="sugar" id="sugar-good" value="good" checked>
+      <label for="sugar-good">Sugar Doc</label>
+
+      <input type="radio" name="sugar" id="sugar-missing" value="missing">
+      <label for="sugar-missing">Missing Proc</label>
+
+      <input type="radio" name="sugar" id="sugar-none" value="none">
+      <label for="sugar-none">No Sugar</label>
+
+      <span class="glider"></span>
+    </div>
+
+    <!-- 4: EKG -->
+    <div class="selector" style="--options: 4;">
+      <input type="radio" name="ekg" id="ekg-good" value="good" checked>
+      <label for="ekg-good">EKG Doc</label>
+
+      <input type="radio" name="ekg" id="ekg-proc-missing" value="proc-missing">
+      <label for="ekg-proc-missing">EKG Proc Missing</label>
+
+      <input type="radio" name="ekg" id="ekg-interp-missing" value="interp-missing">
+      <label for="ekg-interp-missing">EKG Interp Missing</label>
+
+      <input type="radio" name="ekg" id="ekg-none" value="none">
+      <label for="ekg-none">No EKG</label>
+
+      <span class="glider"></span>
+    </div>
+
+    <!-- 5: Controlled Substance -->
+    <div class="selector" style="--options: 2;">
+      <input type="radio" name="controlled-substance" id="controlled-substance-correct" value="correct" checked>
+      <label for="controlled-substance-correct">Controlled Substance Correct</label>
+
+      <input type="radio" name="controlled-substance" id="controlled-substance-wrong" value="wrong">
+      <label for="controlled-substance-wrong">Controlled Substance Wrong</label>
+
+      <span class="glider"></span>
+    </div>
+
+    <!-- 6: Meds -->
+    <div class="selector" style="--options: 5;">
+      <input type="radio" name="meds" id="meds-good" value="good" checked>
+      <label for="meds-good">Meds Doc</label>
+
+      <input type="radio" name="meds" id="meds-no-dose" value="no-dose">
+      <label for="meds-no-dose">No Dose</label>
+
+      <input type="radio" name="meds" id="meds-no-route" value="no-route">
+      <label for="meds-no-route">No Route</label>
+
+      <input type="radio" name="meds" id="meds-no-response" value="no-response">
+      <label for="meds-no-response">No Response</label>
+
+      <input type="radio" name="meds" id="meds-none" value="none">
+      <label for="meds-none">No Meds</label>
+
+      <span class="glider"></span>
+    </div>
+
+    <!-- 7: Mileage -->
+    <div class="selector" style="--options: 2;">
+      <input type="radio" name="mileage" id="mileage-present" value="present" checked>
+      <label for="mileage-present">Mileage Present</label>
+
+      <input type="radio" name="mileage" id="mileage-missing" value="missing">
+      <label for="mileage-missing">Mileage Missing</label>
+
+      <span class="glider"></span>
+    </div>
+
+    <!-- 8: Crew Roles -->
+    <div class="selector" style="--options: 2;">
+      <input type="radio" name="crew-roles" id="crew-roles-correct" value="correct" checked>
+      <label for="crew-roles-correct">Crew Roles Correct</label>
+
+      <input type="radio" name="crew-roles" id="crew-roles-incorrect" value="incorrect">
+      <label for="crew-roles-incorrect">Crew Roles Incorrect</label>
+
+      <span class="glider"></span>
+    </div>
+
+    <!-- 9: County Resident -->
+    <div class="selector" style="--options: 2;">
+      <input type="radio" name="resident" id="resident-yes" value="yes" checked>
+      <label for="resident-yes">County Resident</label>
+
+      <input type="radio" name="resident" id="resident-no" value="no">
+      <label for="resident-no">Not County Resident</label>
+
+      <span class="glider"></span>
+    </div>
+
+    <!-- 10: Consent Forms -->
+    <div class="selector" style="--options: 2;">
+      <input type="radio" name="consent" id="consent-good" value="good" checked>
+      <label for="consent-good">Consent Forms Good</label>
+
+      <input type="radio" name="consent" id="consent-missing" value="missing">
+      <label for="consent-missing">Forms Missing</label>
+
+      <span class="glider"></span>
+    </div>
+
+    <!-- 11: Patient / Rep Signature -->
+    <div class="selector" style="--options: 2;">
+      <input type="radio" name="patient-sig" id="sig-patient" value="patient" checked>
+      <label for="sig-patient">Patient Signed</label>
+
+      <input type="radio" name="patient-sig" id="sig-rep" value="rep">
+      <label for="sig-rep">Rep Signed</label>
+
+      <span class="glider"></span>
+    </div>
+
+    <!-- 12: AIC Signature -->
+    <div class="selector" style="--options: 2;">
+      <input type="radio" name="aic-sig" id="aic-signed" value="signed" checked>
+      <label for="aic-signed">AIC Signed</label>
+
+      <input type="radio" name="aic-sig" id="aic-missing" value="missing">
+      <label for="aic-missing">AIC Signature Missing</label>
+
+      <span class="glider"></span>
+    </div>
+
+    <!-- 13: Status -->
+    <div class="selector" style="--options: 2;">
+      <input type="radio" name="status" id="status-completed" value="completed" checked>
+      <label for="status-completed">Completed</label>
+
+      <input type="radio" name="status" id="status-needs-fixin" value="needs-fixin">
+      <label for="status-needs-fixin">Needs 'Fixin</label>
+
+      <span class="glider"></span>
+    </div>
+
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
+
